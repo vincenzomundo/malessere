@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#240912">
+<title>La giuria</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--k:#240912;--r:#D3112B;--p:#FFA3CF;--b:#FFF3E9;--g:#F2B632}
+*{box-sizing:border-box;margin:0;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{background:var(--k);color:var(--b);font:600 17px/1.4 Rubik,Arial,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+main{min-height:100dvh;display:flex;flex-direction:column;gap:16px;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+h1,h2,.t,button{font-family:Anton,Impact,Arial,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+button{border:0;color:inherit;cursor:pointer;touch-action:manipulation;border-radius:18px;transition:transform .1s,opacity .2s}button:active{transform:scale(.97)}button:disabled{opacity:.35}
+:focus-visible{outline:4px solid var(--g);outline-offset:3px}
+#st{color:var(--p);font-size:15px}#nm{font-size:clamp(38px,12vw,64px)}#tx{font-size:clamp(20px,6vw,30px);line-height:1.2}
+.due,.tre{display:grid;gap:12px;flex:1;min-height:200px}.due button{font-size:clamp(38px,12.5vw,76px)}.due.voto button{font-size:min(36vw,25dvh)}.tre button{font-size:clamp(34px,11vw,60px);background:#4a1625}
+.su{background:var(--r)}.gi{background:var(--b);color:var(--k)}.fatto button{opacity:.26}.fatto button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 8px var(--g)}
+.ba{background:var(--p);color:var(--k)}#lt{height:16px;border-radius:8px;background:var(--b);overflow:hidden}#lt i{display:block;height:100%;width:50%;background:var(--r);transition:width .5s}#ph.don #lt i{background:var(--p)}#ph.don #q2 .su{background:var(--p);color:var(--k)}#q2 button{position:relative;overflow:hidden}#q2.fatto button{opacity:.55}#q2.fatto button[aria-pressed=true]{opacity:1}#q2 b,.pu{position:absolute;font-weight:400;font-size:34px;pointer-events:none;animation:pu .7s ease-out both}@keyframes pu{from{opacity:1}to{opacity:0;transform:translateY(-90px) scale(1.5)}}
+.ver{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ver button{font-size:34px;min-height:120px}#re{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#re button{background:#4a1625;font-size:19px;min-height:54px;border-radius:12px}
+#at{margin:auto 0;font-size:clamp(36px,12vw,66px)}
+form{display:grid;gap:12px}textarea{width:100%;min-height:150px;font:600 20px/1.35 Rubik,Arial,sans-serif;color:var(--k);background:var(--b);border:0;border-radius:14px;padding:14px;resize:none}form button{background:var(--g);color:var(--k);font-size:28px;min-height:64px}small{font-weight:400;font-size:15px;opacity:.9}
+#do{gap:12px}#do h1{font-size:30px}#d1{background:#4a1625;border-radius:14px;padding:14px;display:grid;gap:8px}#d1 b{color:var(--g)}#dl{display:grid;gap:8px}#dl button{font:600 18px/1.3 Rubik,Arial,sans-serif;text-align:left;background:var(--b);color:var(--k);padding:14px;border-radius:12px}#dl button.ok{opacity:.4}#dl button small{display:block;margin-top:8px;font-weight:600;color:#a30d20}#dq2{background:var(--r);font-size:24px;min-height:60px}
+#dv{display:grid;gap:10px;text-align:center}#dn{font-size:110px;color:var(--g);line-height:1}#dv div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#dv button{background:#4a1625;font-size:26px;min-height:60px;border-radius:12px}input[type=range]{width:100%;height:44px;accent-color:var(--r)}
+#dc{margin-top:auto;display:grid;grid-template-columns:1fr 2.4fr;gap:10px;position:sticky;bottom:12px}#dc button{min-height:78px;font-size:30px}#da{background:var(--g);color:var(--k)}#di{background:#4a1625}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="ph" hidden><div><p id="st" role="status">Mi collego…</p><h1 id="nm"></h1></div><p class="t" id="tx"></p>
+<div id="lt" hidden><i></i></div>
+<div id="q2" class="due" hidden><button class="su" data-v="1">Malessere</button><button class="gi" data-v="-1">Non malessere</button></div>
+<div id="re" hidden><button data-x="0">Bugia</button><button data-x="1">Applausi</button><button data-x="2">Anche meno</button><button data-x="3">Arrestatelo</button><button data-x="4">Più giù</button><button data-x="5">Ancora</button></div>
+<div id="o3" class="tre" hidden><button data-v="0">In dentro</button><button data-v="1">In fuori</button><button data-v="2">A fessura</button></div>
+<div id="g2" class="ver" hidden><button class="su" data-v="1">Verità</button><button class="gi" data-v="-1">Bugia</button></div>
+<form id="df" hidden><textarea id="dt" maxlength="140" aria-label="La tua domanda" placeholder="Scrivi una domanda cattiva"></textarea><button>Mandala al Dottore</button><small id="dh">Resta anonima. La legge ad alta voce solo il Dottore. Niente ex veri, niente salute, niente cotte degli altri.</small></form>
+<div id="v2" class="due voto" hidden><button class="su" data-v="1" aria-label="Più uno">+1</button><button class="gi" data-v="-1" aria-label="Meno uno">−1</button></div>
+<p class="t" id="at" hidden></p></main>
+<main id="do" hidden><div><p id="ds" style="color:var(--p);font-size:15px">Mi collego…</p><h1 id="dt1">Il Dottore</h1></div><div id="d1"><p id="d2"></p><p id="d3"></p></div>
+<div id="dv" hidden><p class="t" id="dn">60</p><input type="range" id="dr" min="0" max="100" value="60" aria-label="Il tuo voto"><div><button data-d="-10">−10</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="10">+10</button></div></div>
+<button id="dq2" hidden>Nuova domanda</button><div id="dl"></div><div id="dc"><button id="di">Indietro</button><button id="da">Avanti</button></div></main>
+<script>
+"use strict";
+// Collegamento: ogni messaggio passa cifrato da tre server pubblici, ne basta uno
+function creaRete(K,D,ascolta,riceve,cambia,B){
+ const E=new TextEncoder,T=new TextDecoder,sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",E.encode(s))),str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]};
+ const pac=(h,b)=>{const l=[];let n=b.length;do{const d=n%128;n=Math.floor(n/128);l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+ const caso=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,"0")).join(""),reti=[],visti=new Set;let R="",c1,c2;
+ const chiave=t=>/[DC]$/.test(t)?c2:c1;
+ async function apri(t,b){try{const k=chiave(t);if(!k)return;const x=JSON.parse(T.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))));if(!x||visti.has(x._))return;visti.add(x._);if(visti.size>4000)visti.clear();riceve(t.slice(-1),x)}catch(e){}}
+ function via(o){if(o.w&&o.w.readyState<2)return;let w,buf=new Uint8Array(0),pg;clearTimeout(o.t);try{w=new WebSocket(o.u,"mqtt")}catch(e){return}o.w=w;w.binaryType="arraybuffer";const guai=setTimeout(()=>{if(!o.su)w.close()},9000);
+  w.onopen=()=>w.send(pac(16,[...str("MQTT"),4,2,0,60,...str("m"+caso(8))]));
+  w.onmessage=e=>{const n=new Uint8Array(e.data),z=new Uint8Array(buf.length+n.length);z.set(buf);z.set(n,buf.length);buf=z;for(;;){if(buf.length<2)return;let l=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];l+=(b&127)*m;m*=128}while(b&128);if(buf.length<i+l)return;const h=buf[0]>>4,c=buf.slice(i,i+l);buf=buf.slice(i+l);
+   if(h===2){if(c[1])return w.close();o.su=true;o.att=1200;clearTimeout(guai);w.send(pac(130,[0,1,...ascolta.flatMap(a=>[...str(R+a),0])]));pg=setInterval(()=>w.readyState===1&&w.send(new Uint8Array([192,0])),20000)}
+   else if(h===9)cambia(true);
+   else if(h===3){const k=c[0]<<8|c[1];apri(T.decode(c.slice(2,2+k)),c.slice(2+k))}}};
+  w.onclose=()=>{o.su=false;clearInterval(pg);clearTimeout(guai);cambia(false);o.t=setTimeout(()=>via(o),o.att);o.att=Math.min(12000,o.att*1.6)};w.onerror=()=>w.close()}
+ (async()=>{const imp=async s=>crypto.subtle.importKey("raw",await sha(s),"AES-GCM",false,["encrypt","decrypt"]);R="cdano/"+Array.from((await sha("stanza"+K)).slice(0,10),x=>x.toString(16).padStart(2,"0")).join("")+"/";c1=await imp("chiave"+K);if(D)c2=await imp("dottore"+K+D);
+  for(const u of B||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"]){const o={u,su:false,att:1200};reti.push(o);via(o)}})();
+ return{caso,vivi:()=>reti.filter(o=>o.su).length,sveglia:()=>reti.forEach(o=>{if(!o.w||o.w.readyState>1)via(o)}),async manda(t,x){const k=chiave(t);if(!k)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,E.encode(JSON.stringify({...x,_:caso(6)})))),p=pac(48,[...str(R+t),...iv,...c]);for(const o of reti)if(o.su&&o.w.readyState===1)o.w.send(p)}};
+}
+
+const $=i=>document.getElementById(i),H=location.hash.slice(1).split("."),Q=new URLSearchParams(location.search),B=Q.get("b")?[Q.get("b")]:null,mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const LG=(e,s)=>{if($(e).textContent!==s)$(e).textContent=s};const LG2=(i,s)=>{const n=$("q2").children[i].firstChild;if(n.nodeValue!==s)n.nodeValue=s};let N,veglia=()=>{try{navigator.wakeLock?.request("screen").catch(()=>{})}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&N){N.sveglia();N.saluta?.()}});
+if(!/^[a-z0-9]{8,}$/.test(H[0])){$("ph").hidden=false;$("st").textContent="La giuria";$("at").hidden=false;$("at").textContent="Inquadra il codice sulla TV.";
+}else if(H[1]){ // ---------- telefono del Dottore
+ $("do").hidden=false;let S=null,ult=0,tocco=0;
+ const manda=x=>N.manda("C",x),dis=()=>{LG("ds",!N.vivi()?"Mi collego…":Date.now()-ult>12000?"Collegato. Apri la Regia sul computer.":`Collegato alla Regia. Telefoni in sala: ${S.tel}`);if(!S)return;LG("dt1",S.n);LG("d2",S.a);$("d3").replaceChildren();if(S.b){const b=document.createElement("b");b.textContent=S.b;$("d3").append(b)}$("dv").hidden=S.f!=="dottore";if(Date.now()-tocco>1500){$("dr").value=S.v;LG("dn",String(S.v))}
+  const L=S.l||[];$("dq2").hidden=S.f!=="domanda";
+  if(S.f==="domanda"){const k=S.n+L.length;if($("dl").dataset.k!==k){$("dl").dataset.k=k;$("dl").replaceChildren(...L.map(x=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{if(b.querySelector("small")){b.classList.toggle("ok");return}const a=document.createElement("small");a.textContent="Affondo: "+x[1];b.append(a);manda({a:"nd"})};return b}))}}
+  else{delete $("dl").dataset.k;$("dl").replaceChildren(...(S.d||[]).map(x=>{const b=document.createElement("button");b.textContent=x.t;if(x.ok)b.className="ok";b.onclick=()=>manda({a:"dom",k:x.k});return b}))}
+  $("da").textContent=S.av||"Avanti"};
+ const voto=v=>{v=Math.max(0,Math.min(100,v));tocco=Date.now();$("dr").value=v;LG("dn",String(v));manda({a:"voto",v})};
+ N=creaRete(H[0],H[1],["D"],(t,x)=>{if(S&&x.z<S.z)return;S=x;ult=Date.now();dis()},()=>{if(N)N.saluta()},B);N.saluta=()=>{manda({a:"c"});dis()};setInterval(dis,3000);
+ $("da").onclick=()=>{veglia();manda({a:"av"})};$("di").onclick=()=>manda({a:"in"});$("dq2").onclick=()=>manda({a:"nd"});$("dr").oninput=e=>voto(+e.target.value);$("dv").onclick=e=>{const d=+e.target.dataset.d;if(d)voto(+$("dr").value+d)};
+}else{ // ---------- telefono del pubblico
+ $("ph").hidden=false;let ID=mem("id");if(!ID){ID=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,"0")).join("");mem("id",ID)}
+ let S=null,io={},nd=0,ur=0;try{io=JSON.parse(mem("io"))||{}}catch(e){}
+ const manda=x=>N.manda("v",{i:ID,...x}),k=()=>S?S.r+S.f[0]+(S.f==="pubblico"?S.l:""):"",dici=()=>{const v=io[k()];if(v===undefined)return manda({a:"c"});if(S.f==="domanda")manda({a:"l",r:S.r,v,e:1});else if(S.f==="ombelico")manda({a:"o",r:S.r,v});else if(S.f==="voto")manda({a:"v",r:S.r,v});else if(S.f==="pubblico"&&S.l)manda({a:"g",r:S.r,k:S.l,v});else manda({a:"c"})};
+ const premi=(id,v)=>{for(const b of $(id).children)b.setAttribute("aria-pressed",+b.dataset.v===v);$(id).classList.toggle("fatto",v!==undefined)};
+ const dis=()=>{const f=S?S.f:"attesa",v=io[k()],le=f==="pubblico"&&!!S.l;$("q2").hidden=f!=="domanda";$("re").hidden=f!=="domanda"&&!le;$("o3").hidden=f!=="ombelico";$("df").hidden=f!=="pubblico";$("g2").hidden=!le;$("v2").hidden=f!=="voto";$("lt").hidden=f!=="domanda"&&f!=="voto";const at={attesa:"Tieni il telefono in mano.",uva:"Tutti sotto al tavolo.",ingresso:"Guarda bene chi si siede.",dottore:"Silenzio. Il Dottore sta votando.",verdetto:S&&S.x!==undefined?`${S.x}. ${S.g}.`:"",rullo:"Fermi tutti."}[f];$("at").hidden=at===undefined;if(at)LG("at",at);
+  LG("nm",S&&S.n||"La giuria");LG("tx",f==="domanda"?"Come sta rispondendo?":f==="ombelico"?"Com’è il suo ombelico? Scommetti prima di vederlo.":le?`Risposta alla domanda ${S.ln}: ci credi?`:f==="pubblico"?"Tocca a te: chiedi quello che vuoi.":f==="voto"?`Il Dottore ha detto ${S.b}. Alzi o abbassi?`:"");
+  LG("st",!N.vivi()?"Mi collego…":f==="domanda"?(v===undefined?S.tt:"Puoi cambiare idea a ogni risposta. Più tocchi, più lo schermo trema."):f==="voto"?(v===undefined?"Guarda il numero sulla TV mentre voti.":"Votato. Puoi cambiare idea."):f==="ombelico"&&v!==undefined?"Scommessa fatta.":"Sei nella giuria");
+  if(f==="domanda"||f==="voto")$("lt").firstChild.style.width=(S.u+S.w?S.u/(S.u+S.w)*100:50)+"%";if(f==="domanda"){const e=S.e||["Malessere","Non malessere"];LG2(0,e[0]);LG2(1,e[1]);$("ph").classList.toggle("don",S.t==="b");premi("q2",v)}else $("ph").classList.remove("don");if(f==="ombelico")premi("o3",v);if(f==="voto")premi("v2",v);if(le)premi("g2",v)};
+ const scelgo=e=>{const b=e.target.closest("button");if(!b||!S)return;veglia();io[k()]=+b.dataset.v;const c=Object.keys(io);if(c.length>60)delete io[c[0]];mem("io",JSON.stringify(io));dici();dis()};for(const i of["o3","v2","g2"])$(i).onclick=scelgo;
+ let ta=0,tv=0,tt=0;const invia=()=>{tt=0;if(ta&&S&&S.f==="domanda")manda({a:"l",r:S.r,v:tv,n:ta});ta=0};
+ $("q2").onclick=e=>{const b=e.target.closest("button");if(!b||!S)return;veglia();const v=+b.dataset.v,nu=io[k()]!==v;if(nu)ta=0;tv=v;ta++;io[k()]=v;mem("io",JSON.stringify(io));if(nu){clearTimeout(tt);invia();dis()}else if(!tt)tt=setTimeout(invia,700);try{navigator.vibrate?.(15)}catch(_){}const u=document.createElement("b");u.textContent="+1";u.style.left=20+Math.random()*60+"%";u.style.top="30%";b.append(u);setTimeout(()=>u.remove(),700)};
+ let us=0;$("dt").oninput=()=>{if(S&&S.f==="pubblico"&&Date.now()-us>2000){us=Date.now();manda({a:"w",r:S.r})}};
+ $("re").onclick=e=>{const b=e.target.closest("button");if(!b||Date.now()-ur<1200)return;ur=Date.now();manda({a:"r",x:+b.dataset.x});b.style.background="var(--r)";setTimeout(()=>b.style.background="",500)};
+ $("df").onsubmit=e=>{e.preventDefault();const t=$("dt").value.trim();if(!t)return;if(S.r!==$("df").dataset.r){$("df").dataset.r=S.r;nd=0}if(nd>=5){$("dh").textContent="Cinque a testa bastano.";return}nd++;manda({a:"d",r:S.r,k:N.caso(4),t});$("dt").value="";$("dh").textContent="Mandata. Se la legge, fai finta di niente."};
+ N=creaRete(H[0],"",["s"],(t,x)=>{if(S&&x.z<S.z)return;const nuovo=!S||S.r+S.f+S.j+S.l!==x.r+x.f+x.j+x.l;S=x;if(nuovo&&["domanda","voto","ombelico","pubblico"].includes(x.f))try{navigator.vibrate?.(60)}catch(e){}dis();if(!nuovo||x.p)dici()},()=>{if(N)N.saluta()},B);N.saluta=()=>{manda({a:"c"});dis()};dis();
+}
+</script></body></html>
